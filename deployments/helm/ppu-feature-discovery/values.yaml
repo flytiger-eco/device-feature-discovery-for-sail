@@ -1,0 +1,60 @@
+image:
+  repository: ghcr.io/flytiger-eco/ppu-feature-discovery
+  tag: v0.1.0
+  pullPolicy: IfNotPresent
+imagePullSecrets: []
+
+nameOverride: ""
+fullnameOverride: ""
+
+labels:
+  # Only a default. Any legal Kubernetes qualified-name prefix is accepted.
+  prefix: "ppu"
+  # Empty means <prefix>.mig.
+  migPrefix: ""
+  # Complete final keys, indexed by logical name. No prefix is prepended.
+  # Supported logical names include timestamp, machine, product, count, memory,
+  # replicas, sharing-strategy, driver-version.*, mig.capable and mig.strategy.
+  overrides: {}
+  # count: example.com/ppu_count
+
+discovery:
+  migStrategy: none
+  failOnInitError: true
+  oneshot: false
+  noTimestamp: false
+  sleepInterval: 60s
+  # node updates the current node directly; file writes key=value lines.
+  outputMode: node
+  outputFile: /var/lib/ppu-feature-discovery/labels
+  machineTypeFile: /sys/class/dmi/id/product_name
+  hgmlLibPaths:
+    - /host/usr/lib64
+    - /host/usr/lib
+
+serviceAccount:
+  create: true
+  name: ""
+
+podAnnotations: {}
+podSecurityContext: {}
+securityContext:
+  privileged: true
+resources:
+  requests:
+    cpu: 50m
+    memory: 64Mi
+  limits:
+    cpu: 200m
+    memory: 256Mi
+priorityClassName: system-node-critical
+nodeSelector:
+  ppu: "true"
+affinity: {}
+tolerations:
+  - operator: Exists
+updateStrategy:
+  type: RollingUpdate
+  rollingUpdate:
+    maxSurge: 0
+    maxUnavailable: 1

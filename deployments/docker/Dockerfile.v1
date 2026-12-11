@@ -1,0 +1,43 @@
+FROM --platform=$BUILDPLATFORM ubuntu:22.04 AS builder
+
+ARG GOLANG_VERSION=1.26.11
+ARG VERSION=dev
+ARG TARGETOS=linux
+ARG TARGETARCH=amd64
+
+RUN apt-get -qq update && apt-get -qq install -y --no-install-recommends \
+	wget ca-certificates git build-essential gcc gcc-aarch64-linux-gnu \
+	libc6-dev-arm64-cross && rm -rf /var/lib/apt/lists/*
+
+RUN set -eux; \
+	arch="$(dpkg --print-architecture)"; \
+	case "$arch" in \
+		amd64) goarch=amd64 ;; \
+		arm64) goarch=arm64 ;; \
+		*) echo "unsupported build architecture: $arch"; exit 1 ;; \
+	esac; \
+	wget -q -O /tmp/go.tgz "https://dl.google.com/go/go${GOLANG_VERSION}.linux-${goarch}.tar.gz"; \
+	tar -C /usr/local -xzf /tmp/go.tgz; \
+	rm /tmp/go.tgz
+
+ENV GOTOOLCHAIN=local GOPATH=/go PATH=/usr/local/go/bin:/go/bin:$PATH
+WORKDIR /app
+COPY go.mod go.sum ./
+RUN go mod download
+COPY . .
+RUN if [ "$TARGETARCH" = "arm64" ]; then export CC=aarch64-linux-gnu-gcc; fi && \
+	CGO_ENABLED=1 GOOS=$TARGETOS GOARCH=$TARGETARCH \
+	go build -tags linux -trimpath -ldflags="-s -w -X main.version=$VERSION" \
+	-o /usr/bin/ppu-feature-discovery ./cmd/ppu-feature-discovery
+
+FROM --platform=$TARGETPLATFORM debian:12-slim
+RUN apt-get update && apt-get upgrade -y && \
+	apt-get install -y --no-install-recommends ca-certificates && \
+	apt-get upgrade -y && \
+	rm -rf /var/lib/apt/lists/* && mkdir -p /opt/ppu/lib /opt/ppu/deps
+COPY --from=builder /usr/bin/ppu-feature-discovery /usr/bin/ppu-feature-discovery
+# The image intentionally ships no PPU management libraries. libhgml.so is loaded
+# from the node through the configured /host/usr/lib64 and /host/usr/lib search
+# paths. A matching node-provided libuki.so is preloaded when available.
+ENV LD_LIBRARY_PATH=/opt/ppu/deps
+ENTRYPOINT ["/usr/bin/ppu-feature-discovery"]

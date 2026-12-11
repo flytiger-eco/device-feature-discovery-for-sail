@@ -1,0 +1,7 @@
+apiVersion: v2
+name: ppu-feature-discovery
+description: Publish configurable PPU hardware labels directly to Kubernetes nodes
+type: application
+version: 0.1.0
+appVersion: "v0.1.0"
+kubeVersion: ">= 1.25.0-0"

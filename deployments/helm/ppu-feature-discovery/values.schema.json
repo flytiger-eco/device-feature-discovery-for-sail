@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "image": {
+      "type": "object",
+      "properties": {
+        "repository": {"type": "string", "minLength": 1},
+        "tag": {"type": ["string", "number"]},
+        "pullPolicy": {"enum": ["Always", "IfNotPresent", "Never"]}
+      },
+      "required": ["repository"]
+    },
+    "labels": {
+      "type": "object",
+      "properties": {
+        "prefix": {"type": "string", "minLength": 1},
+        "migPrefix": {"type": "string"},
+        "overrides": {"type": "object", "additionalProperties": {"type": "string", "minLength": 1}}
+      },
+      "required": ["prefix"]
+    },
+    "discovery": {
+      "type": "object",
+      "properties": {
+        "migStrategy": {"enum": ["none", "single", "mixed"]},
+        "sleepInterval": {"type": ["string", "number"]},
+        "outputMode": {"enum": ["node", "file"]},
+        "hgmlLibPaths": {"type": "array", "items": {"type": "string"}}
+      }
+    }
+  }
+}

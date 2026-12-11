@@ -1,0 +1,27 @@
+{{- if eq .Values.discovery.outputMode "node" }}
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: {{ include "ppu-feature-discovery.fullname" . }}
+  labels:
+    {{- include "ppu-feature-discovery.labels" . | nindent 4 }}
+rules:
+  - apiGroups: [""]
+    resources: ["nodes"]
+    verbs: ["get", "patch"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: {{ include "ppu-feature-discovery.fullname" . }}
+  labels:
+    {{- include "ppu-feature-discovery.labels" . | nindent 4 }}
+subjects:
+  - kind: ServiceAccount
+    name: {{ include "ppu-feature-discovery.serviceAccountName" . }}
+    namespace: {{ .Release.Namespace }}
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: {{ include "ppu-feature-discovery.fullname" . }}
+{{- end }}

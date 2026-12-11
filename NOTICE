@@ -1,0 +1,25 @@
+ppu-feature-discovery
+Copyright 2026 flytiger
+
+This product includes or links to software developed by third parties.
+
+Apache License 2.0:
+  - github.com/google/renameio
+  - github.com/go-logr/logr
+  - k8s.io/api, k8s.io/apimachinery, k8s.io/client-go, k8s.io/klog/v2
+  - k8s.io/utils, sigs.k8s.io/json, sigs.k8s.io/yaml
+
+MIT License:
+  - github.com/urfave/cli/v2
+  - github.com/stretchr/testify
+
+BSD-style licenses:
+  - golang.org/x/net, golang.org/x/sys, golang.org/x/text, golang.org/x/term
+    and other golang.org/x dependencies (Copyright The Go Authors)
+  - github.com/google/uuid (BSD-3-Clause)
+
+The exact dependency versions are recorded in go.mod and go.sum. Their license
+texts are available from the corresponding upstream modules. No third-party Go
+source tree is vendored in this repository.
+
+All native loader code in pkg/hgml is part of this project.

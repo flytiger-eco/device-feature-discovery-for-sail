@@ -1,0 +1,124 @@
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  name: {{ include "ppu-feature-discovery.fullname" . }}
+  namespace: {{ .Release.Namespace }}
+  labels:
+    {{- include "ppu-feature-discovery.labels" . | nindent 4 }}
+spec:
+  selector:
+    matchLabels:
+      {{- include "ppu-feature-discovery.selectorLabels" . | nindent 6 }}
+  updateStrategy:
+    {{- toYaml .Values.updateStrategy | nindent 4 }}
+  template:
+    metadata:
+      {{- with .Values.podAnnotations }}
+      annotations:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      labels:
+        {{- include "ppu-feature-discovery.labels" . | nindent 8 }}
+    spec:
+      serviceAccountName: {{ include "ppu-feature-discovery.serviceAccountName" . }}
+      priorityClassName: {{ .Values.priorityClassName }}
+      {{- with .Values.imagePullSecrets }}
+      imagePullSecrets:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      containers:
+        - name: ppu-feature-discovery
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          env:
+            - name: NODE_NAME
+              valueFrom:
+                fieldRef:
+                  fieldPath: spec.nodeName
+            - name: PFD_OUTPUT_MODE
+              value: {{ .Values.discovery.outputMode | quote }}
+            - name: PFD_LABEL_PREFIX
+              value: {{ .Values.labels.prefix | quote }}
+            {{- if .Values.labels.migPrefix }}
+            - name: PFD_MIG_LABEL_PREFIX
+              value: {{ .Values.labels.migPrefix | quote }}
+            {{- end }}
+            {{- if .Values.labels.overrides }}
+            - name: PFD_LABEL_OVERRIDES
+              value: {{ include "ppu-feature-discovery.overrides" . | quote }}
+            {{- end }}
+            - name: PFD_MIG_STRATEGY
+              value: {{ .Values.discovery.migStrategy | quote }}
+            - name: PFD_FAIL_ON_INIT_ERROR
+              value: {{ .Values.discovery.failOnInitError | quote }}
+            - name: PFD_ONESHOT
+              value: {{ .Values.discovery.oneshot | quote }}
+            - name: PFD_NO_TIMESTAMP
+              value: {{ .Values.discovery.noTimestamp | quote }}
+            - name: PFD_SLEEP_INTERVAL
+              value: {{ .Values.discovery.sleepInterval | quote }}
+            - name: PFD_OUTPUT_FILE
+              value: {{ .Values.discovery.outputFile | quote }}
+            - name: PFD_MACHINE_TYPE_FILE
+              value: {{ .Values.discovery.machineTypeFile | quote }}
+            - name: PFD_HGML_LIB_PATH
+              value: {{ join "," .Values.discovery.hgmlLibPaths | quote }}
+          securityContext:
+            {{- toYaml .Values.securityContext | nindent 12 }}
+          resources:
+            {{- toYaml .Values.resources | nindent 12 }}
+          volumeMounts:
+            - name: host-sys
+              mountPath: /sys
+              readOnly: true
+            - name: host-dev
+              mountPath: /dev
+            - name: host-usr-lib64
+              mountPath: /host/usr/lib64
+              readOnly: true
+            - name: host-usr-lib
+              mountPath: /host/usr/lib
+              readOnly: true
+            {{- if and (eq .Values.discovery.outputMode "file") .Values.discovery.outputFile }}
+            - name: output-dir
+              mountPath: {{ dir .Values.discovery.outputFile }}
+            {{- end }}
+      volumes:
+        - name: host-sys
+          hostPath:
+            path: /sys
+            type: Directory
+        - name: host-dev
+          hostPath:
+            path: /dev
+            type: Directory
+        - name: host-usr-lib64
+          hostPath:
+            path: /usr/lib64
+            type: Directory
+        - name: host-usr-lib
+          hostPath:
+            path: /usr/lib
+            type: Directory
+        {{- if and (eq .Values.discovery.outputMode "file") .Values.discovery.outputFile }}
+        - name: output-dir
+          hostPath:
+            path: {{ dir .Values.discovery.outputFile }}
+            type: DirectoryOrCreate
+        {{- end }}
+      {{- with .Values.nodeSelector }}
+      nodeSelector:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with .Values.affinity }}
+      affinity:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with .Values.tolerations }}
+      tolerations:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with .Values.podSecurityContext }}
+      securityContext:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
