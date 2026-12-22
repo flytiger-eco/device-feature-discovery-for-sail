@@ -13,10 +13,10 @@ import (
 
 	"k8s.io/klog/v2"
 
-	"github.com/flytiger-eco/ppu-feature-discovery/internal/config"
-	"github.com/flytiger-eco/ppu-feature-discovery/internal/discovery"
-	labelmanager "github.com/flytiger-eco/ppu-feature-discovery/internal/labels"
-	"github.com/flytiger-eco/ppu-feature-discovery/internal/output"
+	"github.com/flytiger-eco/device-feature-discovery-for-sail/internal/config"
+	"github.com/flytiger-eco/device-feature-discovery-for-sail/internal/discovery"
+	labelmanager "github.com/flytiger-eco/device-feature-discovery-for-sail/internal/labels"
+	"github.com/flytiger-eco/device-feature-discovery-for-sail/internal/output"
 )
 
 type runner struct {

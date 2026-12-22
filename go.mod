@@ -1,4 +1,4 @@
-module github.com/flytiger-eco/ppu-feature-discovery
+module github.com/flytiger-eco/device-feature-discovery-for-sail
 
 go 1.26.11
 

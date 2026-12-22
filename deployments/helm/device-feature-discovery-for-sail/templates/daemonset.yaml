@@ -1,14 +1,14 @@
 apiVersion: apps/v1
 kind: DaemonSet
 metadata:
-  name: {{ include "ppu-feature-discovery.fullname" . }}
+  name: {{ include "device-feature-discovery-for-sail.fullname" . }}
   namespace: {{ .Release.Namespace }}
   labels:
-    {{- include "ppu-feature-discovery.labels" . | nindent 4 }}
+    {{- include "device-feature-discovery-for-sail.labels" . | nindent 4 }}
 spec:
   selector:
     matchLabels:
-      {{- include "ppu-feature-discovery.selectorLabels" . | nindent 6 }}
+      {{- include "device-feature-discovery-for-sail.selectorLabels" . | nindent 6 }}
   updateStrategy:
     {{- toYaml .Values.updateStrategy | nindent 4 }}
   template:
@@ -18,16 +18,16 @@ spec:
         {{- toYaml . | nindent 8 }}
       {{- end }}
       labels:
-        {{- include "ppu-feature-discovery.labels" . | nindent 8 }}
+        {{- include "device-feature-discovery-for-sail.labels" . | nindent 8 }}
     spec:
-      serviceAccountName: {{ include "ppu-feature-discovery.serviceAccountName" . }}
+      serviceAccountName: {{ include "device-feature-discovery-for-sail.serviceAccountName" . }}
       priorityClassName: {{ .Values.priorityClassName }}
       {{- with .Values.imagePullSecrets }}
       imagePullSecrets:
         {{- toYaml . | nindent 8 }}
       {{- end }}
       containers:
-        - name: ppu-feature-discovery
+        - name: device-feature-discovery-for-sail
           image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
           imagePullPolicy: {{ .Values.image.pullPolicy }}
           env:
@@ -45,7 +45,7 @@ spec:
             {{- end }}
             {{- if .Values.labels.overrides }}
             - name: PFD_LABEL_OVERRIDES
-              value: {{ include "ppu-feature-discovery.overrides" . | quote }}
+              value: {{ include "device-feature-discovery-for-sail.overrides" . | quote }}
             {{- end }}
             - name: PFD_MIG_STRATEGY
               value: {{ .Values.discovery.migStrategy | quote }}

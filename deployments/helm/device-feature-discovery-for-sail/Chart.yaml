@@ -1,5 +1,5 @@
 apiVersion: v2
-name: ppu-feature-discovery
+name: device-feature-discovery-for-sail
 description: Publish configurable PPU hardware labels directly to Kubernetes nodes
 type: application
 version: 0.1.0

@@ -1,5 +1,5 @@
 image:
-  repository: ghcr.io/flytiger-eco/ppu-feature-discovery
+  repository: ghcr.io/flytiger-eco/device-feature-discovery-for-sail
   tag: v0.1.0
   pullPolicy: IfNotPresent
 imagePullSecrets: []
@@ -26,7 +26,7 @@ discovery:
   sleepInterval: 60s
   # node updates the current node directly; file writes key=value lines.
   outputMode: node
-  outputFile: /var/lib/ppu-feature-discovery/labels
+  outputFile: /var/lib/device-feature-discovery-for-sail/labels
   machineTypeFile: /sys/class/dmi/id/product_name
   hgmlLibPaths:
     - /host/usr/lib64

@@ -28,16 +28,16 @@ COPY . .
 RUN if [ "$TARGETARCH" = "arm64" ]; then export CC=aarch64-linux-gnu-gcc; fi && \
 	CGO_ENABLED=1 GOOS=$TARGETOS GOARCH=$TARGETARCH \
 	go build -tags linux -trimpath -ldflags="-s -w -X main.version=$VERSION" \
-	-o /usr/bin/ppu-feature-discovery ./cmd/ppu-feature-discovery
+	-o /usr/bin/device-feature-discovery-for-sail ./cmd/device-feature-discovery-for-sail
 
 FROM --platform=$TARGETPLATFORM debian:12-slim
 RUN apt-get update && apt-get upgrade -y && \
 	apt-get install -y --no-install-recommends ca-certificates && \
 	apt-get upgrade -y && \
 	rm -rf /var/lib/apt/lists/* && mkdir -p /opt/ppu/lib /opt/ppu/deps
-COPY --from=builder /usr/bin/ppu-feature-discovery /usr/bin/ppu-feature-discovery
+COPY --from=builder /usr/bin/device-feature-discovery-for-sail /usr/bin/device-feature-discovery-for-sail
 # The image intentionally ships no PPU management libraries. libhgml.so is loaded
 # from the node through the configured /host/usr/lib64 and /host/usr/lib search
 # paths. A matching node-provided libuki.so is preloaded when available.
 ENV LD_LIBRARY_PATH=/opt/ppu/deps
-ENTRYPOINT ["/usr/bin/ppu-feature-discovery"]
+ENTRYPOINT ["/usr/bin/device-feature-discovery-for-sail"]

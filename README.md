@@ -1,6 +1,6 @@
-# PPU Feature Discovery
+# Device Feature Discovery for Sail
 
-`ppu-feature-discovery` discovers PPU devices through HGML and continuously
+`device-feature-discovery-for-sail` discovers PPU devices through HGML and continuously
 publishes hardware labels directly to its Kubernetes node. It does not require
 Node Feature Discovery, a device-plugin restart, or any other companion
 component.
@@ -45,17 +45,17 @@ ppu.clique=01234567-89AB-CDEF-0123-456789ABCDEF.1234
 This prefix is not hardcoded. For example:
 
 ```bash
-ppu-feature-discovery --label-prefix=example.com/accelerator
+device-feature-discovery-for-sail --label-prefix=example.com/accelerator
 # example.com/accelerator.count, example.com/accelerator.product, ...
 
-ppu-feature-discovery --label-prefix=ppu
+device-feature-discovery-for-sail --label-prefix=ppu
 # ppu.count, ppu.product, ...
 ```
 
 An override is a complete final key and can use any legal Kubernetes format:
 
 ```bash
-ppu-feature-discovery \
+device-feature-discovery-for-sail \
   --label-prefix=example.com/accelerator \
   --label-override=count=example.com/ppu_count \
   --label-override=timestamp=discovery-time
@@ -86,7 +86,7 @@ Every generated key and value is validated before the node is patched.
 --oneshot
 --no-timestamp
 --sleep-interval=60s|infinite
---output-file=/var/lib/ppu-feature-discovery/labels
+--output-file=/var/lib/device-feature-discovery-for-sail/labels
 --machine-type-file=/sys/class/dmi/id/product_name
 --kubeconfig=PATH                  (optional; otherwise in-cluster config)
 ```
@@ -102,10 +102,10 @@ final path is available only when mounted explicitly. A matching node-provided
 ## Helm deployment
 
 ```bash
-helm upgrade --install ppu-feature-discovery \
-  ./deployments/helm/ppu-feature-discovery \
-  --namespace ppu-feature-discovery --create-namespace \
-  --set image.repository=REGISTRY/ppu-feature-discovery \
+helm upgrade --install device-feature-discovery-for-sail \
+  ./deployments/helm/device-feature-discovery-for-sail \
+  --namespace device-feature-discovery-for-sail --create-namespace \
+  --set image.repository=REGISTRY/device-feature-discovery-for-sail \
   --set image.tag=TAG
 ```
 
@@ -117,8 +117,8 @@ environment. Every label key is configurable. The ServiceAccount only receives
 To use file mode instead:
 
 ```bash
-helm upgrade --install ppu-feature-discovery \
-  ./deployments/helm/ppu-feature-discovery \
+helm upgrade --install device-feature-discovery-for-sail \
+  ./deployments/helm/device-feature-discovery-for-sail \
   --set discovery.outputMode=file
 ```
 
@@ -133,6 +133,6 @@ Node labels are intentionally retained across pod termination and rollouts.
 
 Copyright 2026 flytiger.
 
-ppu-feature-discovery is developed by flytiger and licensed under the Apache
+device-feature-discovery-for-sail is developed by flytiger and licensed under the Apache
 License, Version 2.0. Third-party components retain their original licenses;
 see `NOTICE` for the component inventory.

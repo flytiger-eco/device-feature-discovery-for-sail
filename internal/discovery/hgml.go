@@ -13,7 +13,7 @@ import (
 
 	"k8s.io/klog/v2"
 
-	"github.com/flytiger-eco/ppu-feature-discovery/pkg/hgml"
+	"github.com/flytiger-eco/device-feature-discovery-for-sail/pkg/hgml"
 )
 
 const fallbackLibrary = "/opt/ppu/lib/libhgml.so"
