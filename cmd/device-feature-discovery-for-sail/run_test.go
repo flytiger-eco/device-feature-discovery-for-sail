@@ -13,9 +13,9 @@ import (
 
 	"github.com/stretchr/testify/require"
 
-	"github.com/flytiger-eco/ppu-feature-discovery/internal/config"
-	"github.com/flytiger-eco/ppu-feature-discovery/internal/discovery"
-	labelmanager "github.com/flytiger-eco/ppu-feature-discovery/internal/labels"
+	"github.com/flytiger-eco/device-feature-discovery-for-sail/internal/config"
+	"github.com/flytiger-eco/device-feature-discovery-for-sail/internal/discovery"
+	labelmanager "github.com/flytiger-eco/device-feature-discovery-for-sail/internal/labels"
 )
 
 type fakeSource struct {

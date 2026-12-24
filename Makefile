@@ -1,4 +1,4 @@
-BINARY ?= ppu-feature-discovery
+BINARY ?= device-feature-discovery-for-sail
 DOCKERFILE ?= deployments/docker/Dockerfile.v1
 BIN_DIR ?= .tmp/bin
 CTR_ROOT ?= .tmp/ctr-root
@@ -12,7 +12,7 @@ test:
 .PHONY: build
 build:
 	@mkdir -p $(BIN_DIR)
-	CGO_ENABLED=1 go build -ldflags="-s -w -X main.version=$(VERSION)" -o $(BIN_DIR)/$(BINARY) ./cmd/ppu-feature-discovery
+	CGO_ENABLED=1 go build -ldflags="-s -w -X main.version=$(VERSION)" -o $(BIN_DIR)/$(BINARY) ./cmd/device-feature-discovery-for-sail
 
 .PHONY: docker-build-linux-amd64
 docker-build-linux-amd64:
@@ -25,8 +25,8 @@ docker-build-linux-amd64:
 
 .PHONY: helm-test
 helm-test:
-	helm lint deployments/helm/ppu-feature-discovery
-	helm template ppu-feature-discovery deployments/helm/ppu-feature-discovery >/dev/null
+	helm lint deployments/helm/device-feature-discovery-for-sail
+	helm template device-feature-discovery-for-sail deployments/helm/device-feature-discovery-for-sail >/dev/null
 
 .PHONY: clean
 clean:

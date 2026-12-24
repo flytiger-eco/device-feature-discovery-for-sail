@@ -33,7 +33,7 @@ type Config struct {
 func Defaults() Config {
 	return Config{
 		MigStrategy: "none", FailOnInitError: true, SleepInterval: "60s",
-		OutputFile:      "/var/lib/ppu-feature-discovery/labels",
+		OutputFile:      "/var/lib/device-feature-discovery-for-sail/labels",
 		MachineTypeFile: "/sys/class/dmi/id/product_name",
 		OutputMode:      "node", LabelPrefix: "ppu",
 	}

@@ -8,7 +8,7 @@ import (
 
 	"github.com/stretchr/testify/require"
 
-	"github.com/flytiger-eco/ppu-feature-discovery/internal/discovery"
+	"github.com/flytiger-eco/device-feature-discovery-for-sail/internal/discovery"
 )
 
 func testResolver(t *testing.T) Resolver {

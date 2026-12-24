@@ -10,7 +10,7 @@ import (
 
 	"k8s.io/klog/v2"
 
-	"github.com/flytiger-eco/ppu-feature-discovery/internal/discovery"
+	"github.com/flytiger-eco/device-feature-discovery-for-sail/internal/discovery"
 )
 
 const (

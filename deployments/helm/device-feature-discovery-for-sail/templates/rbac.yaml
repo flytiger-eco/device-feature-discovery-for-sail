@@ -2,9 +2,9 @@
 apiVersion: rbac.authorization.k8s.io/v1
 kind: ClusterRole
 metadata:
-  name: {{ include "ppu-feature-discovery.fullname" . }}
+  name: {{ include "device-feature-discovery-for-sail.fullname" . }}
   labels:
-    {{- include "ppu-feature-discovery.labels" . | nindent 4 }}
+    {{- include "device-feature-discovery-for-sail.labels" . | nindent 4 }}
 rules:
   - apiGroups: [""]
     resources: ["nodes"]
@@ -13,15 +13,15 @@ rules:
 apiVersion: rbac.authorization.k8s.io/v1
 kind: ClusterRoleBinding
 metadata:
-  name: {{ include "ppu-feature-discovery.fullname" . }}
+  name: {{ include "device-feature-discovery-for-sail.fullname" . }}
   labels:
-    {{- include "ppu-feature-discovery.labels" . | nindent 4 }}
+    {{- include "device-feature-discovery-for-sail.labels" . | nindent 4 }}
 subjects:
   - kind: ServiceAccount
-    name: {{ include "ppu-feature-discovery.serviceAccountName" . }}
+    name: {{ include "device-feature-discovery-for-sail.serviceAccountName" . }}
     namespace: {{ .Release.Namespace }}
 roleRef:
   apiGroup: rbac.authorization.k8s.io
   kind: ClusterRole
-  name: {{ include "ppu-feature-discovery.fullname" . }}
+  name: {{ include "device-feature-discovery-for-sail.fullname" . }}
 {{- end }}

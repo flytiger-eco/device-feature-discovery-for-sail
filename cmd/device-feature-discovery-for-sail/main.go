@@ -13,10 +13,10 @@ import (
 	"github.com/urfave/cli/v2"
 	"k8s.io/klog/v2"
 
-	"github.com/flytiger-eco/ppu-feature-discovery/internal/config"
-	"github.com/flytiger-eco/ppu-feature-discovery/internal/discovery"
-	labelmanager "github.com/flytiger-eco/ppu-feature-discovery/internal/labels"
-	"github.com/flytiger-eco/ppu-feature-discovery/internal/output"
+	"github.com/flytiger-eco/device-feature-discovery-for-sail/internal/config"
+	"github.com/flytiger-eco/device-feature-discovery-for-sail/internal/discovery"
+	labelmanager "github.com/flytiger-eco/device-feature-discovery-for-sail/internal/labels"
+	"github.com/flytiger-eco/device-feature-discovery-for-sail/internal/output"
 )
 
 var version = "dev"
@@ -33,7 +33,7 @@ func main() {
 func newApp() *cli.App {
 	defaults := config.Defaults()
 	app := cli.NewApp()
-	app.Name = "ppu-feature-discovery"
+	app.Name = "device-feature-discovery-for-sail"
 	app.Usage = "generate configurable Kubernetes labels for PPU devices"
 	app.Version = version
 	app.Flags = []cli.Flag{
