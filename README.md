@@ -30,6 +30,36 @@ make docker-build-linux-amd64
 
 The container build always uses `deployments/docker/Dockerfile.v1`.
 
+## Container images
+
+GitHub Actions (`.github/workflows/release-docker.yml`) builds the image and
+publishes it to `ghcr.io/flytiger-eco/device-feature-discovery-for-sail`:
+
+- only the `main` branch and `v*` release tags pointing at main commits can
+  publish images; manual `workflow_dispatch` runs are restricted to `main`
+- every publish stamps exactly one immutable tag `<base-version>-<short-sha>`
+  (e.g. `v0.2.0-3d75b62`), where the base version is the nearest git tag or,
+  when no tag exists yet, the `VERSION` in the Makefile; no clean version tags
+  and no rolling `latest`/`nightly` tags are published
+- pull requests run a build-only check; require the `build` status check in
+  the branch protection rule for `main` so a failing image build blocks
+  merging
+
+Pushing a `vX.Y.Z` tag additionally packages the Helm chart (stamped with the
+exact image tag from the same run) and publishes it as an OCI artifact:
+
+```bash
+helm install dfd oci://ghcr.io/flytiger-eco/helm-charts/device-feature-discovery-for-sail --version X.Y.Z
+```
+
+The same tarball is also attached to the GitHub Release `vX.Y.Z` for manual
+downloads.
+
+The final image stage runs `apt-get upgrade -y`. Every image must pass a
+Trivy scan (no fixable CRITICAL/HIGH vulnerabilities) before it is published,
+and release image tags are immutable: re-running a release build for an
+already published tag fails instead of overwriting it.
+
 ## Label configuration
 
 The default prefix is `ppu`, producing labels such as:
