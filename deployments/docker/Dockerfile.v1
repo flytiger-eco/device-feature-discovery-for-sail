@@ -1,6 +1,6 @@
 FROM --platform=$BUILDPLATFORM ubuntu:22.04 AS builder
 
-ARG GOLANG_VERSION=1.26.11
+ARG GOLANG_VERSION=1.26.12
 ARG VERSION=dev
 ARG TARGETOS=linux
 ARG TARGETARCH=amd64
@@ -31,6 +31,9 @@ RUN if [ "$TARGETARCH" = "arm64" ]; then export CC=aarch64-linux-gnu-gcc; fi && 
 	-o /usr/bin/device-feature-discovery-for-sail ./cmd/device-feature-discovery-for-sail
 
 FROM --platform=$TARGETPLATFORM debian:12-slim
+# Upgrade every installed package so the published image picks up the latest
+# Debian security fixes and does not ship known CVEs. Rebuild regularly (the
+# nightly workflow does) for this to stay effective.
 RUN apt-get update && apt-get upgrade -y && \
 	apt-get install -y --no-install-recommends ca-certificates && \
 	apt-get upgrade -y && \
