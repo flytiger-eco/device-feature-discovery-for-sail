@@ -48,8 +48,13 @@ resources:
     cpu: 200m
     memory: 256Mi
 priorityClassName: system-node-critical
-nodeSelector:
-  ppu: "true"
+# No default node selector: the chart ships placement-neutral and placement is
+# owned by the deploying side (e.g. the sail-infra-stack bundle).
+nodeSelector: {}
+
+# When true, this component ignores the umbrella chart's stack-level
+# global.nodeSelector / global.nodeAffinity placement values entirely.
+ignoreGlobalNodePlacement: false
 affinity: {}
 tolerations:
   - operator: Exists
