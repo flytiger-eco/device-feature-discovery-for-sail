@@ -106,13 +106,13 @@ spec:
             path: {{ dir .Values.discovery.outputFile }}
             type: DirectoryOrCreate
         {{- end }}
-      {{- with .Values.nodeSelector }}
+      {{- with include "device-feature-discovery-for-sail.stackNodeSelector" . }}
       nodeSelector:
-        {{- toYaml . | nindent 8 }}
+        {{- . | nindent 8 }}
       {{- end }}
-      {{- with .Values.affinity }}
+      {{- with include "device-feature-discovery-for-sail.stackAffinity" . }}
       affinity:
-        {{- toYaml . | nindent 8 }}
+        {{- . | nindent 8 }}
       {{- end }}
       {{- with .Values.tolerations }}
       tolerations:
